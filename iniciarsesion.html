@@ -1,0 +1,162 @@
+<!DOCTYPE html> <!-- Indica que el documento usa la versión HTML5 -->
+<html lang="es"> <!-- Establece el idioma del documento como español -->
+<head>
+    <meta charset="UTF-8"> <!-- Define la codificación de caracteres, evita errores con acentos -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que la página se adapte a pantallas pequeñas (responsive) -->
+    <title>Login</title> <!-- Título que aparece en la pestaña del navegador -->
+    <style>
+        /* ===== Estilos generales del cuerpo de la página ===== */
+        body {
+            font-family: Arial, sans-serif; /* Tipo de letra usada en todo el cuerpo */
+            background-color: #f28af6; /* Color de fondo rosa/morado */
+            margin: 0; /* Quita los márgenes por defecto del navegador */
+            padding: 20px; /* Añade un espacio interno de 20px alrededor del contenido */
+        }
+        
+        /* ===== Caja principal del formulario ===== */
+        .caja-principal {
+            background-color: rgb(161, 241, 232); /* Color de fondo verde agua */
+            border: none; /* Sin borde */
+            width: 400px; /* Ancho fijo de 400 píxeles */
+            padding: 30px; /* Espacio interior de 30 píxeles */
+            margin: 50px auto; /* 50px arriba/abajo, centrado horizontalmente */
+            border-radius: 10px; /* Esquinas redondeadas */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Sombra debajo de la caja */
+        }
+        
+        /* ===== Estilo del título ===== */
+        h2 {
+            text-align: center; /* Centra el texto */
+            color: black; /* Color negro para el texto */
+            margin-bottom: 30px; /* Espacio debajo del título */
+        }
+        
+        /* ===== Estilo para etiquetas de texto ===== */
+        label {
+            display: block; /* Hace que cada etiqueta ocupe una línea completa */
+            margin-bottom: 5px; /* Espacio debajo de la etiqueta */
+            color: #333; /* Color gris oscuro */
+            font-weight: bold; /* Texto en negrita */
+        }
+        
+        /* ===== Estilo para los campos de entrada (inputs) ===== */
+        input {
+            width: 100%; /* Ocupa todo el ancho disponible */
+            padding: 12px; /* Espacio interior del input */
+            margin-bottom: 20px; /* Espacio debajo de cada input */
+            border: 2px solid #00e793; /* Borde verde menta */
+            border-radius: 5px; /* Bordes redondeados */
+            font-size: 16px; /* Tamaño del texto */
+            box-sizing: border-box; /* Incluye el borde y el padding dentro del ancho total */
+        }
+        
+        /* ===== Estilo cuando el input está seleccionado (clicado) ===== */
+        input:focus {
+            border-color: #6c0bfd; /* Cambia el color del borde a morado */
+            outline: none; /* Quita el borde de enfoque por defecto */
+        }
+        
+        /* ===== Botón principal de "Entrar" ===== */
+        .btn-entrar {
+            background-color: #ccea0a9f; /* Color de fondo (verde amarillento translúcido) */
+            color: white; /* Texto en color blanco */
+            padding: 12px 30px; /* Espaciado interno (vertical y horizontal) */
+            border: none; /* Sin borde */
+            border-radius: 5px; /* Esquinas redondeadas */
+            font-size: 16px; /* Tamaño de letra */
+            cursor: pointer; /* Cambia el cursor al pasar encima */
+            width: 100%; /* Ocupa todo el ancho del contenedor */
+            margin-bottom: 20px; /* Espacio debajo del botón */
+            font-weight: bold; /* Texto en negrita */
+        }
+        
+        /* ===== Efecto hover del botón "Entrar" ===== */
+        .btn-entrar:hover {
+            background-color: #b8d109; /* Cambia el color al pasar el ratón */
+        }
+        
+        /* ===== Botón para registrarse ===== */
+        .btn-registro {
+            background-color: #5cd0f7; /* Fondo azul claro */
+            color: white; /* Texto blanco */
+            padding: 10px 25px; /* Espaciado interno */
+            border: none; /* Sin borde */
+            border-radius: 5px; /* Bordes redondeados */
+            font-size: 14px; /* Tamaño del texto */
+            cursor: pointer; /* Cursor tipo mano */
+        }
+        
+        /* ===== Efecto hover para botón de registro ===== */
+        .btn-registro:hover {
+            background-color: #71e3c1; /* Cambia a verde agua al pasar el ratón */
+        }
+        
+        /* ===== Texto debajo del formulario ===== */
+        .texto-registro {
+            text-align: center; /* Centra el texto */
+            color: #0861f2; /* Color azul */
+            margin-bottom: 15px; /* Espacio debajo del texto */
+        }
+      
+        /* ===== Clase para centrar contenido ===== */
+        .centro {
+            text-align: center; /* Centra el contenido dentro del div */
+        }
+
+        /* ===== Botón de volver ===== */
+        .boton {
+            background-color: #0e5cc2; /* Azul oscuro */
+            color: white; /* Texto blanco */
+            padding: 10px 20px; /* Espaciado interno */
+            border: none; /* Sin borde */
+            border-radius: 4px; /* Bordes redondeados */
+            cursor: pointer; /* Cambia el cursor al pasar encima */
+            margin: 5px; /* Espacio alrededor del botón */
+        }
+        
+        /* ===== Efecto hover para el botón de volver ===== */
+        .boton:hover {
+            background-color: #e11919; /* Cambia a rojo al pasar el ratón */
+        }
+
+        /* ===== Enlaces ===== */
+        a {
+            text-decoration: none; /* Quita el subrayado de los enlaces */
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Contenedor principal de todo el formulario -->
+    <div class="caja-principal">
+        <h2>Iniciar Sesión</h2> <!-- Título visible en la página -->
+
+        <!-- Formulario de LOGIN - Solo 2 campos -->
+        <form action="http://localhost/registro.php" method="POST"> <!-- Al enviar el formulario, manda los datos al archivo registro.php mediante método POST -->
+            
+            <label for="usuario">Usuario o Correo:</label> <!-- Texto que describe el campo siguiente -->
+            <input type="text" id="usuario" name="usuario" placeholder="Escribe tu usuario o correo" required> <!-- Campo de texto obligatorio para el usuario -->
+
+            <label for="contrasena">Contraseña:</label> <!-- Texto que describe el campo de contraseña -->
+            <input type="password" id="contrasena" name="contrasena" placeholder="Escribe tu contraseña" required> <!-- Campo para escribir la contraseña de manera oculta -->
+
+            <button type="submit" class="btn-entrar">Entrar</button> <!-- Botón para enviar el formulario -->
+        </form>
+
+        <!-- Sección inferior con botones de registro y volver -->
+        <div class="centro">
+            <p class="texto-registro">¿Todavía no tienes una cuenta?</p> <!-- Texto informativo -->
+
+            <!-- Enlace hacia la página de registro -->
+            <a href="http://localhost/registro2.html">
+                <button type="button" class="btn-registro">Registrarme</button> <!-- Botón que lleva a registro2.html -->
+            </a>
+
+            <!-- Enlace local hacia otra página (en tu disco duro) -->
+            <a href="D:\CBTIS 5TO SEMESTRE\PAGINA DE ARTE\index.html">
+                <button type="button" class="boton">Volver</button> <!-- Botón para regresar -->
+            </a>
+        </div>
+    </div>
+</body>
+</html>

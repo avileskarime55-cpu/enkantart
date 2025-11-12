@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Enkant Art</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #87CEEB 0%, #E8D5B7 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #1e3a8a;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-volver {
+            background: #E8D5B7;
+            color: #1e3a8a;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-volver:hover {
+            background: #d4c4a8;
+            transform: translateY(-2px);
+        }
+
+        .profile-content {
+            background: white;
+            border-radius: 0 0 15px 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .profile-sidebar {
+            background: linear-gradient(135deg, #E8D5B7 0%, #f5e6d3 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #1e3a8a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .edit-avatar {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #87CEEB;
+            border: 3px solid white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .edit-avatar:hover {
+            background: #6bb8db;
+            transform: scale(1.1);
+        }
+
+        .username {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+
+        .email {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .profile-main {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .section {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #1e3a8a;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+
+        .btn-edit {
+            background: #87CEEB;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-edit:hover {
+            background: #6bb8db;
+            transform: translateY(-2px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E8D5B7;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #87CEEB;
+            box-shadow: 0 0 0 3px rgba(135, 206, 235, 0.1);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #E8D5B7;
+            transition: all 0.3s;
+        }
+
+        .order-card:hover {
+            border-color: #87CEEB;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .order-number {
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        .order-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-shipping {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .btn-save {
+            background: #1e3a8a;
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-save:hover {
+            background: #152a6b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 968px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>
+                <span>👤</span>
+                Mi Perfil
+            </h1>
+            <a href="index.html" class="btn-volver">← Volver a la tienda</a>
+        </div>
+
+        <div class="profile-content">
+            <div class="profile-grid">
+                <!-- Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="avatar-container">
+                        <div class="avatar">🎨</div>
+                        <div class="edit-avatar">📷</div>
+                    </div>
+                    <div class="username">María González</div>
+                    <div class="email">maria.gonzalez@email.com</div>
+
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-number">12</div>
+                            <div class="stat-label">Pedidos</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">28</div>
+                            <div class="stat-label">Productos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content -->
+                <div class="profile-main">
+                    <!-- Información Personal -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h2 class="section-title">📋 Información Personal</h2>
+                            <button class="btn-edit">Editar</button>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nombre</label>
+                                <input type="text" value="María" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Apellido</label>
+                                <input type="text" value="González" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" value="maria.gonzalez@email.com" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="tel" value="+52 123 456 7890" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dirección de Envío -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h2 class="section-title">🏠 Dirección de Envío</h2>
+                            <button class="btn-edit">Editar</button>
+                        </div>
+                        <div class="form-group">
+                            <label>Dirección</label>
+                            <input type="text" value="Calle Principal #123" readonly>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Ciudad</label>
+                                <input type="text" value="Iguala de la Independencia" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Estado</label>
+                                <input type="text" value="Guerrero" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Código Postal</label>
+                                <input type="text" value="40000" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>País</label>
+                                <input type="text" value="México" readonly>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mis Pedidos -->
+                    <div class="section">
+                        <div class="section-header">
+                            <h2 class="section-title">📦 Mis Pedidos Recientes</h2>
+                        </div>
+                        
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span class="order-number">Pedido #1234</span>
+                                <span class="order-status status-delivered">Entregado</span>
+                            </div>
+                            <div>Fecha: 15 de Octubre 2025</div>
+                            <div>Total: $859 MXN</div>
+                            <div style="color: #666; margin-top: 5px;">Set de Pintura Acrílica, Pinceles Premium</div>
+                        </div>
+
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span class="order-number">Pedido #1235</span>
+                                <span class="order-status status-shipping">En camino</span>
+                            </div>
+                            <div>Fecha: 20 de Octubre 2025</div>
+                            <div>Total: $1,250 MXN</div>
+                            <div style="color: #666; margin-top: 5px;">Lienzo 50x70cm, Kit Completo de Arte</div>
+                        </div>
+
+                        <div class="order-card">
+                            <div class="order-header">
+                                <span class="order-number">Pedido #1236</span>
+                                <span class="order-status status-pending">Procesando</span>
+                            </div>
+                            <div>Fecha: 23 de Octubre 2025</div>
+                            <div>Total: $430 MXN</div>
+                            <div style="color: #666; margin-top: 5px;">Acuarelas Premium</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad para editar campos
+        const editButtons = document.querySelectorAll('.btn-edit');
+        
+        editButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const section = this.closest('.section');
+                const inputs = section.querySelectorAll('input, textarea');
+                
+                if (this.textContent === 'Editar') {
+                    inputs.forEach(input => input.removeAttribute('readonly'));
+                    this.textContent = 'Guardar';
+                    this.style.background = '#1e3a8a';
+                } else {
+                    inputs.forEach(input => input.setAttribute('readonly', 'readonly'));
+                    this.textContent = 'Editar';
+                    this.style.background = '#87CEEB';
+                    alert('Cambios guardados correctamente ✓');
+                }
+            });
+        });
+
+        // Funcionalidad para cambiar avatar
+        document.querySelector('.edit-avatar').addEventListener('click', function() {
+            const emojis = ['🎨', '🖌️', '🎭', '🖼️', '✨', '🌈', '🦋', '🎪'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            document.querySelector('.avatar').textContent = randomEmoji;
+        });
+    </script>
+</body>
+</html>

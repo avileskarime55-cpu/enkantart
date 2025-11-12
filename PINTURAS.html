@@ -1,0 +1,522 @@
+<!DOCTYPE html> <!-- Declaración del tipo de documento HTML5 -->
+<html lang="es"> <!-- Etiqueta raíz del documento HTML, idioma español -->
+<head> <!-- Inicio de la sección head que contiene metadatos -->
+    <meta charset="UTF-8"> <!-- Establece la codificación de caracteres UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Configuración para diseño responsive -->
+    <title>PINTURAS EN VENTA</title> <!-- Título que aparece en la pestaña del navegador -->
+    <style> /* Inicio de la sección de estilos CSS*/
+        body { /* Estilos para el cuerpo del documento */
+            font-family: 'Times New Roman', sans-serif; /* Define la fuente tipográfica */
+            background: linear-gradient(135deg, #581364 0%, #764ba2 100%); /* Fondo con degradado diagonal */
+            padding: 20px; /* Espaciado interno de 20px en todos los lados */
+            margin: 0; /* Elimina los márgenes por defecto del body */
+        }
+
+        .pinturas-titulo { /* Estilos para el título principal */
+            text-align: center; /* Centra el texto horizontalmente */
+            color: white; /* Color blanco para el texto */
+            font-size: 2.8em; /* Tamaño de fuente 2.8 veces el tamaño base */
+            margin: 30px 0; /* Margen superior e inferior de 30px */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Sombra al texto para mejor legibilidad */
+        }
+
+        /* Seccion de filtros */
+        .filtros-container { /* Contenedor principal de los filtros */
+            max-width: 1600px; /* Ancho máximo del contenedor */
+            margin: 0 auto 30px; /* Centra horizontalmente y agrega margen inferior */
+            background: white; /* Fondo blanco */
+            padding: 20px; /* Espaciado interno de 20px */
+            border-radius: 10px; /* Bordes redondeados de 10px */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para efecto de elevación */
+        }
+
+        .filtros-titulo { /* Estilos para el título de los filtros */
+            color: rgb(114, 6, 62); /* Color morado oscuro */
+            font-size: 1.5em; /* Tamaño de fuente 1.5 veces el tamaño base */
+            margin-bottom: 15px; /* Margen inferior de 15px */
+            text-align: center; /* Centra el texto */
+        }
+
+        .filtros-grid { /* Grid para organizar los controles de filtro */
+            display: grid; /* Activa el sistema de cuadrícula CSS Grid */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Columnas responsivas con ancho mínimo de 250px */
+            gap: 20px; /* Espacio de 20px entre elementos del grid */
+            align-items: end; /* Alinea los elementos al final verticalmente */
+        }
+
+        .filtro-grupo { /* Contenedor para cada grupo de filtro */
+            display: flex; /* Activa flexbox */
+            flex-direction: column; /* Organiza elementos en columna */
+        }
+
+        .filtro-grupo label { /* Estilos para las etiquetas de los filtros */
+            color: rgb(114, 6, 62); /* Color morado oscuro */
+            font-weight: bold; /* Texto en negrita */
+            margin-bottom: 8px; /* Margen inferior de 8px */
+            font-size: 1.1em; /* Tamaño de fuente ligeramente mayor */
+        }
+
+        .filtro-grupo select, .filtro-grupo input { /* Estilos para selects e inputs */
+            padding: 10px; /* Espaciado interno de 10px */
+            border: 2px solid rgb(114, 6, 62); /* Borde sólido morado de 2px */
+            border-radius: 5px; /* Bordes redondeados de 5px */
+            font-size: 1em; /* Tamaño de fuente base */
+            font-family: 'Times New Roman', sans-serif; /* Fuente tipográfica */
+        }
+
+        .btn-filtrar, .btn-limpiar { /* Estilos comunes para botones de filtro */
+            padding: 12px 24px; /* Espaciado interno: 12px vertical, 24px horizontal */
+            border: none; /* Sin borde */
+            border-radius: 5px; /* Bordes redondeados de 5px */
+            font-size: 1em; /* Tamaño de fuente base */
+            font-weight: bold; /* Texto en negrita */
+            cursor: pointer; /* Cambia el cursor a manita al pasar sobre el botón */
+            transition: all 0.3s ease; /* Transición suave de 0.3 segundos para todos los cambios */
+        }
+
+        .btn-filtrar { /* Estilos específicos para el botón filtrar */
+            background: rgb(24, 14, 98); /* Fondo azul oscuro */
+            color: white; /* Texto blanco */
+        }
+
+        .btn-filtrar:hover { /* Estilos al pasar el mouse sobre el botón filtrar */
+            background: rgb(34, 24, 108); /* Fondo azul ligeramente más claro */
+            transform: scale(1.05); /* Aumenta el tamaño al 105% */
+        }
+
+        .btn-limpiar { /* Estilos específicos para el botón limpiar */
+            background: #6b7280; /* Fondo gris */
+            color: white; /* Texto blanco */
+        }
+
+        .btn-limpiar:hover { /* Estilos al pasar el mouse sobre el botón limpiar */
+            background: #4b5563; /* Fondo gris más oscuro */
+            transform: scale(1.05); /* Aumenta el tamaño al 105% */
+        }
+
+        /* Contador de resultados */
+        .resultados-contador { /* Estilos para el contador de productos */
+            max-width: 1600px; /* Ancho máximo */
+            margin: 0 auto 20px; /* Centrado horizontal con margen inferior */
+            color: white; /* Texto blanco */
+            font-size: 1.2em; /* Tamaño de fuente 1.2 veces el base */
+            text-align: center; /* Texto centrado */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* Sombra al texto */
+        }
+
+        .productos-container { /* Contenedor principal de productos */
+            max-width: 1600px; /* Ancho máximo */
+            margin: 0 auto; /* Centrado horizontal */
+            display: grid; /* Activa CSS Grid */
+            grid-template-columns: repeat(5, 1fr); /* 5 columnas de igual tamaño */
+            gap: 20px; /* Espacio de 20px entre productos */
+            padding: 20px; /* Espaciado interno de 20px */
+        }
+
+        .producto { /* Estilos para cada tarjeta de producto */
+            background: white; /* Fondo blanco */
+            border-radius: 10px; /* Bordes redondeados */
+            padding: 15px; /* Espaciado interno de 15px */
+            text-align: center; /* Texto centrado */
+            transition: all 0.3s ease; /* Transición suave para animaciones */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para efecto de elevación */
+        }
+
+        .producto:hover { /* Efecto al pasar el mouse sobre un producto */
+            transform: translateY(-10px); /* Mueve el producto 10px hacia arriba */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Sombra más pronunciada */
+        }
+
+        .producto.oculto { /* Clase para ocultar productos filtrados */
+            display: none; /* No muestra el elemento */
+        }
+
+        .producto img { /* Estilos para las imágenes de productos */
+            width: 100%; /* Ancho completo del contenedor */
+            height: 200px; /* Altura fija de 200px */
+            object-fit: cover; /* Recorta la imagen para ajustarla manteniendo proporciones */
+            border-radius: 8px; /* Bordes redondeados */
+            margin-bottom: 10px; /* Margen inferior de 10px */
+        }
+
+        .producto h3 { /* Estilos para el título del producto */
+            color: rgb(114, 6, 62); /* Color morado oscuro */
+            font-size: 1.2em; /* Tamaño de fuente 1.2 veces el base */
+            margin: 10px 0; /* Margen vertical de 10px */
+        }
+
+        .tipo-pintura { /* Estilos para el subtítulo del tipo de pintura */
+            color: #666; /* Color gris */
+            font-size: 0.9em; /* Tamaño de fuente ligeramente menor */
+            font-style: italic; /* Texto en cursiva */
+            margin: 5px 0; /* Margen vertical de 5px */
+        }
+
+        .precio { /* Estilos para el precio del producto */
+            color: rgb(24, 14, 98); /* Color azul oscuro */
+            font-size: 1.5em; /* Tamaño de fuente grande */
+            font-weight: bold; /* Texto en negrita */
+            margin: 10px 0; /* Margen vertical de 10px */
+        }
+
+        .disponibilidad { /* Estilos para la etiqueta de disponibilidad */
+            background: #10b981; /* Fondo verde (disponible) */
+            color: white; /* Texto blanco */
+            padding: 5px 10px; /* Espaciado interno */
+            border-radius: 5px; /* Bordes redondeados */
+            font-size: 0.85em; /* Tamaño de fuente pequeño */
+            display: inline-block; /* Se comporta como bloque inline */
+            margin-top: 5px; /* Margen superior de 5px */
+        }
+
+        .agotado { /* Clase para productos agotados */
+            background: #ef4444; /* Fondo rojo */
+        }
+
+        .caracteristicas { /* Estilos para las características del producto */
+            font-size: 0.85em; /* Tamaño de fuente pequeño */
+            color: #666; /* Color gris */
+            margin: 8px 0; /* Margen vertical de 8px */
+            line-height: 1.4; /* Altura de línea para mejor legibilidad */
+        }
+
+        .btn-carrito { /* Estilos para el botón de agregar al carrito */
+            background: #10b981; /* Fondo verde */
+            color: white; /* Texto blanco */
+            border: none; /* Sin borde */
+            padding: 12px 24px; /* Espaciado interno */
+            border-radius: 8px; /* Bordes redondeados */
+            font-size: 1em; /* Tamaño de fuente base */
+            font-weight: bold; /* Texto en negrita */
+            cursor: pointer; /* Cursor de manita */
+            transition: all 0.3s ease; /* Transición suave */
+            margin-top: 10px; /* Margen superior */
+            width: 100%; /* Ancho completo del contenedor */
+        }
+
+        .btn-carrito:hover { /* Efecto hover para botón de carrito */
+            background: #059669; /* Verde más oscuro */
+            transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+        }
+
+        .btn-carrito:active { /* Efecto al hacer clic en el botón */
+            transform: scale(0.98); /* Reduce ligeramente el tamaño */
+        }
+
+        .btn-carrito:disabled { /* Estilos para botón deshabilitado */
+            opacity: 0.5; /* Reduce la opacidad al 50% */
+            cursor: not-allowed; /* Cursor de no permitido */
+        }
+
+        /* Mensaje cuando no hay resultados */
+        .sin-resultados { /* Estilos para mensaje de sin resultados */
+            max-width: 1600px; /* Ancho máximo */
+            margin: 0 auto; /* Centrado horizontal */
+            background: white; /* Fondo blanco */
+            padding: 40px; /* Espaciado interno grande */
+            border-radius: 10px; /* Bordes redondeados */
+            text-align: center; /* Texto centrado */
+            color: rgb(114, 6, 62); /* Color morado oscuro */
+            font-size: 1.5em; /* Tamaño de fuente grande */
+            display: none; /* Oculto por defecto */
+        }
+
+        @media (max-width: 1400px) { /* Media query para pantallas menores a 1400px */
+            .productos-container { /* Ajusta el grid de productos */
+                grid-template-columns: repeat(4, 1fr); /* 4 columnas en lugar de 5 */
+            }
+        }
+
+        @media (max-width: 1024px) { /* Media query para tablets */
+            .productos-container { /* Ajusta el grid de productos */
+                grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+            }
+        }
+
+        @media (max-width: 768px) { /* Media query para dispositivos móviles */
+            .productos-container { /* Ajusta el grid de productos */
+                grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+                gap: 15px; /* Reduce el espacio entre productos */
+            }
+            
+            .pinturas-titulo { /* Ajusta el título principal */
+                font-size: 2em; /* Reduce el tamaño de fuente */
+            }
+
+            .filtros-grid { /* Ajusta el grid de filtros */
+                grid-template-columns: 1fr; /* Una sola columna */
+            }
+        }
+
+        @media (max-width: 480px) { /* Media query para teléfonos pequeños */
+            .productos-container { /* Ajusta el grid de productos */
+                grid-template-columns: 1fr; /* Una sola columna */
+            }
+            
+            .pinturas-titulo { /* Ajusta el título principal */
+                font-size: 1.8em; /* Reduce aún más el tamaño */
+            }
+        }
+
+        .boton { /* Estilos para el botón de volver */
+            background-color: #0e5cc2; /* Fondo azul oscuro */
+            color: white; /* Texto blanco */
+            padding: 10px 20px; /* Espaciado interno */
+            border: none; /* Sin borde */
+            border-radius: 4px; /* Bordes redondeados */
+            cursor: pointer; /* Cursor de manita */
+            margin: 5px; /* Margen de 5px */
+        }
+        
+        .boton:hover { /* Efecto al pasar el mouse sobre el botón volver */
+            background-color: #e11919; /* Cambia a rojo */
+        }
+    </style> <!-- Fin de los estilos CSS -->
+</head> <!-- Fin del head -->
+<body> <!-- Inicio del cuerpo del documento -->
+    <h2 class="pinturas-titulo">🎨 PINTURAS DISPONIBLES 🎨</h2> <!-- Título principal de la página -->
+
+    <!-- Seccion de filtros -->
+    <div class="filtros-container"> <!-- Contenedor de filtros -->
+        <h3 class="filtros-titulo">🔍 Filtrar Productos</h3> <!-- Título de la sección de filtros -->
+        <div class="filtros-grid"> <!-- Grid para organizar los filtros -->
+            <div class="filtro-grupo"> <!-- Grupo de filtro por categoría -->
+                <label for="filtro-categoria">Categoría:</label> <!-- Etiqueta del filtro -->
+                <select id="filtro-categoria"> <!-- Select para elegir categoría -->
+                    <option value="todas">Todas las categorías</option> <!-- Opción: todas -->
+                    <option value="acrilica">Acrílica</option> <!-- Opción: acrílica -->
+                    <option value="oleo">Óleo</option> <!-- Opción: óleo -->
+                    <option value="acuarela">Acuarela</option> <!-- Opción: acuarela -->
+                    <option value="gouache">Gouache</option> <!-- Opción: gouache -->
+                    <option value="tempera">Témpera</option> <!-- Opción: témpera -->
+                    <option value="spray">Spray</option> <!-- Opción: spray -->
+                    <option value="especial">Especiales</option> <!-- Opción: especiales -->
+                </select> <!-- Fin del select -->
+            </div> <!-- Fin del grupo de categoría -->
+
+            <div class="filtro-grupo"> <!-- Grupo de filtro por precio mínimo -->
+                <label for="filtro-precio-min">Precio mínimo:</label> <!-- Etiqueta -->
+                <input type="number" id="filtro-precio-min" placeholder="$0" min="0"> <!-- Input numérico -->
+            </div> <!-- Fin del grupo precio mínimo -->
+
+            <div class="filtro-grupo"> <!-- Grupo de filtro por precio máximo -->
+                <label for="filtro-precio-max">Precio máximo:</label> <!-- Etiqueta -->
+                <input type="number" id="filtro-precio-max" placeholder="$1000" min="0"> <!-- Input numérico -->
+            </div> <!-- Fin del grupo precio máximo -->
+
+            <div class="filtro-grupo"> <!-- Grupo de filtro para ordenar -->
+                <label for="filtro-orden">Ordenar por:</label> <!-- Etiqueta -->
+                <select id="filtro-orden"> <!-- Select para elegir orden -->
+                    <option value="ninguno">Sin orden</option> <!-- Opción: sin orden -->
+                    <option value="precio-asc">Precio: Menor a Mayor</option> <!-- Opción: precio ascendente -->
+                    <option value="precio-desc">Precio: Mayor a Menor</option> <!-- Opción: precio descendente -->
+                    <option value="nombre-asc">Nombre: A-Z</option> <!-- Opción: nombre A-Z -->
+                    <option value="nombre-desc">Nombre: Z-A</option> <!-- Opción: nombre Z-A -->
+                </select> <!-- Fin del select -->
+            </div> <!-- Fin del grupo ordenar -->
+
+            <button class="btn-filtrar" onclick="aplicarFiltros()">Filtrar</button> <!-- Botón para aplicar filtros -->
+            <button class="btn-limpiar" onclick="limpiarFiltros()">Limpiar</button> <!-- Botón para limpiar filtros -->
+        </div> <!-- Fin del grid de filtros -->
+    </div> <!-- Fin del contenedor de filtros -->
+
+    <!-- Contador de resultados -->
+    <div class="resultados-contador" id="contador-resultados"> <!-- Muestra la cantidad de productos -->
+        Mostrando <span id="total-productos">50</span> productos <!-- Span que contendrá el número -->
+    </div> <!-- Fin del contador -->
+
+    <!-- Mensaje sin resultados -->
+    <div class="sin-resultados" id="sin-resultados"> <!-- Mensaje cuando no hay productos -->
+        😔 No se encontraron productos con los filtros seleccionados
+    </div> <!-- Fin del mensaje sin resultados -->
+
+    <!-- Contenedor de productos -->
+    <div class="productos-container" id="productos-container"> <!-- Contenedor donde se mostrarán los productos -->
+        <!-- Los productos se generarán dinámicamente con JavaScript -->
+    </div> <!-- Fin del contenedor de productos -->
+
+    <script> <!-- Inicio del código JavaScript -->
+        // Base de datos de productos - Array que contiene todos los productos disponibles
+        const productos = [ 
+            // Acrílicas (15 productos)
+            {nombre: "Pintura Acrílica Profesional", categoria: "acrilica", precio: 280, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Acrilica+Pro", tipo: "Acrílica - 500ml", caract: "Alta pigmentación • Secado rápido", disponible: true},
+            {nombre: "Acrílica Metalizada Oro", categoria: "acrilica", precio: 340, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Metalizada+Oro", tipo: "Acrílica - 250ml", caract: "Efecto metálico • Brillo especial", disponible: true},
+            {nombre: "Acrílica Fluorescente", categoria: "acrilica", precio: 360, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Fluorescente", tipo: "Acrílica - 300ml", caract: "Colores neón • Luz UV", disponible: true},
+            {nombre: "Acrílica Blanco Titanio", categoria: "acrilica", precio: 290, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Blanco+Titanio", tipo: "Acrílica - 1L", caract: "Alta cobertura • Base perfecta", disponible: true},
+            {nombre: "Acrílica Negro Marfil", categoria: "acrilica", precio: 290, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Negro+Marfil", tipo: "Acrílica - 1L", caract: "Negro profundo • Opaco", disponible: true},
+            {nombre: "Set Acrílicas Primarios", categoria: "acrilica", precio: 450, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Set+Primarios", tipo: "Acrílica - Set 6 colores", caract: "Colores básicos • 500ml c/u", disponible: true},
+            {nombre: "Acrílica Perlada Plata", categoria: "acrilica", precio: 350, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Perlada+Plata", tipo: "Acrílica - 250ml", caract: "Efecto perla • Elegante", disponible: false},
+            {nombre: "Acrílica Mate Colores Tierra", categoria: "acrilica", precio: 320, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Colores+Tierra", tipo: "Acrílica - Set 4 colores", caract: "Acabado mate • Tonos naturales", disponible: true},
+            {nombre: "Acrílica Brillante", categoria: "acrilica", precio: 300, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Brillante", tipo: "Acrílica - 400ml", caract: "Acabado glossy • Reflectante", disponible: true},
+            {nombre: "Acrílica Pastel Suaves", categoria: "acrilica", precio: 380, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Pastel", tipo: "Acrílica - Set 8 colores", caract: "Tonos suaves • Delicados", disponible: true},
+            {nombre: "Acrílica Heavy Body", categoria: "acrilica", precio: 520, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Heavy+Body", tipo: "Acrílica - 250ml", caract: "Extra espesa • Textura cremosa", disponible: true},
+            {nombre: "Acrílica Iridiscente", categoria: "acrilica", precio: 420, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Iridiscente", tipo: "Acrílica - 200ml", caract: "Efecto camaleón • Multicolor", disponible: true},
+            {nombre: "Acrílica Transparente", categoria: "acrilica", precio: 280, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Transparente", tipo: "Acrílica - 500ml", caract: "Semi-transparente • Veladuras", disponible: true},
+            {nombre: "Set Acrílicas Colores Vivos", categoria: "acrilica", precio: 680, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Colores+Vivos", tipo: "Acrílica - Set 12 colores", caract: "Alta saturación • 250ml c/u", disponible: true},
+            {nombre: "Acrílica Texturizada", categoria: "acrilica", precio: 390, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Texturizada", tipo: "Acrílica - 300ml", caract: "Con arena • Relieve 3D", disponible: true},
+
+            // Óleos (12 productos)
+            {nombre: "Óleo Tradicional", categoria: "oleo", precio: 450, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Oleo+Tradicional", tipo: "Óleo - 200ml", caract: "Textura cremosa • Colores vibrantes", disponible: true},
+            {nombre: "Óleo Secado Rápido", categoria: "oleo", precio: 520, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Oleo+Rapido", tipo: "Óleo - 150ml", caract: "Seca en 24h • Fácil aplicación", disponible: false},
+            {nombre: "Set Óleos Profesional", categoria: "oleo", precio: 890, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Set+Oleo+Pro", tipo: "Óleo - Set 10 colores", caract: "Calidad artista • 150ml c/u", disponible: true},
+            {nombre: "Óleo Blanco de Zinc", categoria: "oleo", precio: 380, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Blanco+Zinc", tipo: "Óleo - 300ml", caract: "Transparente • Mezclas suaves", disponible: true},
+            {nombre: "Óleo Negro Humo", categoria: "oleo", precio: 380, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Negro+Humo", tipo: "Óleo - 300ml", caract: "Negro intenso • Profundo", disponible: true},
+            {nombre: "Óleos Colores Tierra Premium", categoria: "oleo", precio: 620, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Tierra+Premium", tipo: "Óleo - Set 6 colores", caract: "Siena, ocre, umber • 150ml c/u", disponible: true},
+            {nombre: "Óleo Soluble en Agua", categoria: "oleo", precio: 480, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Soluble+Agua", tipo: "Óleo - 200ml", caract: "Limpieza fácil • Sin solventes", disponible: true},
+            {nombre: "Óleo Extrafino Maestro", categoria: "oleo", precio: 720, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Extrafino", tipo: "Óleo - 100ml", caract: "Máxima calidad • Pigmentos puros", disponible: true},
+            {nombre: "Set Óleos Estudiante", categoria: "oleo", precio: 420, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Set+Estudiante", tipo: "Óleo - Set 8 colores", caract: "Económico • 75ml c/u", disponible: true},
+            {nombre: "Óleo Azul Ultramar", categoria: "oleo", precio: 490, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Azul+Ultramar", tipo: "Óleo - 150ml", caract: "Pigmento natural • Intenso", disponible: true},
+            {nombre: "Óleo Rojo Cadmio", categoria: "oleo", precio: 550, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Rojo+Cadmio", tipo: "Óleo - 150ml", caract: "Rojo puro • Alta opacidad", disponible: false},
+            {nombre: "Óleo Amarillo Indio", categoria: "oleo", precio: 460, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Amarillo+Indio", tipo: "Óleo - 150ml", caract: "Cálido • Translúcido", disponible: true},
+
+            // Acuarelas (8 productos)
+            {nombre: "Acuarelas Premium", categoria: "acuarela", precio: 380, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Acuarelas+Premium", tipo: "Acuarela - Set 24 colores", caract: "Transparencia perfecta • Mezcla suave", disponible: true},
+            {nombre: "Acuarelas Profesional Tubo", categoria: "acuarela", precio: 520, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Acuarela+Tubo", tipo: "Acuarela - Set 12 tubos", caract: "15ml c/u • Alta concentración", disponible: true},
+            {nombre: "Acuarelas Pastilla Portátil", categoria: "acuarela", precio: 290, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Pastilla+Portatil", tipo: "Acuarela - Set 18 colores", caract: "Compacto • Con pincel", disponible: true},
+            {nombre: "Acuarelas Metálicas", categoria: "acuarela", precio: 450, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Metalicas", tipo: "Acuarela - Set 12 colores", caract: "Efecto shimmer • Brillantes", disponible: true},
+            {nombre: "Acuarelas Líquidas", categoria: "acuarela", precio: 380, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Liquidas", tipo: "Acuarela - Set 8 frascos", caract: "Intensas • 30ml c/u", disponible: true},
+            {nombre: "Set Acuarelas Paisaje", categoria: "acuarela", precio: 420, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Set+Paisaje", tipo: "Acuarela - 16 colores", caract: "Verdes y azules • Tonos natura", disponible: true},
+            {nombre: "Acuarelas Neon", categoria: "acuarela", precio: 490, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Neon", tipo: "Acuarela - Set 10 colores", caract: "Colores vibrantes • Fluorescentes", disponible: false},
+            {nombre: "Acuarelas Artista Profesional", categoria: "acuarela", precio: 780, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Artista+Pro", tipo: "Acuarela - Set 36 colores", caract: "Máxima calidad • Colores puros", disponible: true},
+
+            // Gouache (4 productos)
+            {nombre: "Gouache Artístico", categoria: "gouache", precio: 320, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Gouache+Artistico", tipo: "Gouache - 300ml", caract: "Opacidad total • Acabado mate", disponible: true},
+            {nombre: "Set Gouache Colores Básicos", categoria: "gouache", precio: 480, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Gouache+Basico", tipo: "Gouache - Set 8 colores", caract: "150ml c/u • Opaco", disponible: true},
+            {nombre: "Gouache Acrílico Híbrido", categoria: "gouache", precio: 390, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Hibrido", tipo: "Gouache - 250ml", caract: "Resistente al agua • Mate", disponible: true},
+            {nombre: "Gouache Ilustración Premium", categoria: "gouache", precio: 680, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Ilustracion", tipo: "Gouache - Set 16 tubos", caract: "20ml c/u • Para diseño", disponible: true},
+
+            // Témperas (3 productos)
+            {nombre: "Témpera Escolar", categoria: "tempera", precio: 150, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Tempera+Escolar", tipo: "Témpera - 1L", caract: "No tóxica • Lavable", disponible: true},
+            {nombre: "Set Témperas Colores Básicos", categoria: "tempera", precio: 280, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Set+Tempera", tipo: "Témpera - Set 6 colores", caract: "250ml c/u • Lavable", disponible: true},
+            {nombre: "Témpera Profesional Mate", categoria: "tempera", precio: 220, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Tempera+Pro", tipo: "Témpera - 500ml", caract: "Alta cubrición • Acabado mate", disponible: true},
+
+            // Sprays (4 productos)
+            {nombre: "Spray Acrílico", categoria: "spray", precio: 195, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Spray+Acrilico", tipo: "Aerosol - 400ml", caract: "Cobertura uniforme • Secado rápido", disponible: true},
+            {nombre: "Spray Metalizado", categoria: "spray", precio: 240, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Spray+Metal", tipo: "Aerosol - 400ml", caract: "Efecto cromado • Brillante", disponible: true},
+            {nombre: "Spray Montana Colors", categoria: "spray", precio: 280, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Montana", tipo: "Aerosol - 400ml", caract: "Arte urbano • Alta presión", disponible: true},
+            {nombre: "Set Spray Primarios", categoria: "spray", precio: 520, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Set+Spray", tipo: "Aerosol - Set 6 colores", caract: "400ml c/u • Básicos", disponible: true},
+
+            // Especiales (8 productos)
+            {nombre: "Pintura para Tela", categoria: "especial", precio: 180, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Pintura+Textil", tipo: "Textil - 100ml", caract: "Permanente • Flexible", disponible: true},
+            {nombre: "Pintura Vitral", categoria: "especial", precio: 220, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Pintura+Vitral", tipo: "Vitral - 60ml", caract: "Translúcida • Efecto vidrio", disponible: true},
+            {nombre: "Pintura Pizarrón", categoria: "especial", precio: 420, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Pizarron", tipo: "Especial - 1L", caract: "Superficie escribible • Duradera", disponible: true},
+            {nombre: "Pintura para Cerámica", categoria: "especial", precio: 240, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Ceramica", tipo: "Cerámica - 75ml", caract: "Horneado 150°C • Resistente", disponible: true},
+            {nombre: "Pintura Facial", categoria: "especial", precio: 290, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Pintura+Facial", tipo: "Corporal - Set 12 colores", caract: "Hipoalergénica • Fácil remoción", disponible: true},
+            {nombre: "Barniz Protector Mate", categoria: "especial", precio: 380, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Barniz+Mate", tipo: "Acabado - 500ml", caract: "Mate • UV protection", disponible: false},
+            {nombre: "Barniz Brillante", categoria: "especial", precio: 380, img: "https://via.placeholder.com/300x200/667eea/ffffff?text=Barniz+Brillante", tipo: "Acabado - 500ml", caract: "Glossy • Protección UV", disponible: true},
+            {nombre: "Medium Gel Acrílico", categoria: "especial", precio: 320, img: "https://via.placeholder.com/300x200/764ba2/ffffff?text=Medium+Gel", tipo: "Medium - 250ml", caract: "Textura • Transparente", disponible: true}
+        ]; // Fin del array de productos
+
+        let productosOriginales = [...productos]; // Crea una copia del array original usando spread operator para mantener los datos originales sin modificar
+
+        // Función que genera y muestra los productos en el DOM
+        function generarProductos(listaProductos) { 
+            const container = document.getElementById('productos-container'); // Obtiene el elemento contenedor donde se mostrarán los productos
+            container.innerHTML = ''; // Limpia todo el contenido HTML actual del contenedor
+
+            listaProductos.forEach((prod, index) => { // Recorre cada producto de la lista recibida como parámetro
+                const div = document.createElement('div'); // Crea un nuevo elemento div para representar cada producto
+                div.className = 'producto'; // Asigna la clase CSS 'producto' al div creado
+                div.setAttribute('data-categoria', prod.categoria); // Establece un atributo data-categoria con el valor de la categoría del producto
+                div.setAttribute('data-precio', prod.precio); // Establece un atributo data-precio con el valor del precio
+                div.setAttribute('data-nombre', prod.nombre); // Establece un atributo data-nombre con el nombre del producto
+                
+                div.innerHTML = ` 
+                    <img src="${prod.img}" alt="${prod.nombre}">
+                    <h3>${prod.nombre}</h3>
+                    <p class="tipo-pintura">${prod.tipo}</p>
+                    <p class="caracteristicas">${prod.caract}</p>
+                    <p class="precio">${prod.precio}</p>
+                    <span class="disponibilidad ${prod.disponible ? '' : 'agotado'}">
+                        ${prod.disponible ? 'Disponible' : 'Agotado'}
+                    </span>
+                    <button class="btn-carrito" 
+                            onclick="agregarAlCarrito(event, '${prod.nombre}', ${prod.precio})"
+                            ${prod.disponible ? '' : 'disabled'}>
+                        ${prod.disponible ? 'Agregar al carrito' : 'Agotado'}
+                    </button>
+                `; // Inserta todo el HTML del producto dentro del div usando template literals
+                
+                container.appendChild(div); // Agrega el div con el producto al contenedor principal en el DOM
+            });
+
+            actualizarContador(listaProductos.length); // Llama a la función que actualiza el contador con la cantidad de productos mostrados
+        }
+
+        // Función que actualiza el contador de productos mostrados y maneja los mensajes
+        function actualizarContador(total) { 
+            document.getElementById('total-productos').textContent = total; // Actualiza el texto del span con el número total de productos
+            const sinResultados = document.getElementById('sin-resultados'); // Obtiene el elemento del mensaje "sin resultados"
+            const contador = document.getElementById('contador-resultados'); // Obtiene el elemento del contador de resultados
+            
+            if (total === 0) { // Si no hay productos que mostrar
+                sinResultados.style.display = 'block'; // Muestra el mensaje de "sin resultados"
+                contador.style.display = 'none'; // Oculta el contador de productos
+            } else { // Si hay productos para mostrar
+                sinResultados.style.display = 'none'; // Oculta el mensaje de "sin resultados"
+                contador.style.display = 'block'; // Muestra el contador de productos
+            }
+        }
+
+        // Función que aplica los filtros seleccionados por el usuario
+        function aplicarFiltros() { 
+            const categoria = document.getElementById('filtro-categoria').value; // Obtiene el valor seleccionado del filtro de categoría
+            const precioMin = parseFloat(document.getElementById('filtro-precio-min').value) || 0; // Obtiene el precio mínimo ingresado, si está vacío usa 0
+            const precioMax = parseFloat(document.getElementById('filtro-precio-max').value) || Infinity; // Obtiene el precio máximo, si está vacío usa Infinity (sin límite)
+            const orden = document.getElementById('filtro-orden').value; // Obtiene el tipo de ordenamiento seleccionado
+
+            let productosFiltrados = productosOriginales.filter(prod => { // Filtra el array de productos según los criterios especificados
+                const cumpleCategoria = categoria === 'todas' || prod.categoria === categoria; // Verifica si el producto cumple con el filtro de categoría
+                const cumplePrecio = prod.precio >= precioMin && prod.precio <= precioMax; // Verifica si el precio está dentro del rango especificado
+                return cumpleCategoria && cumplePrecio; // Retorna true solo si cumple ambas condiciones
+            });
+
+            // Ordenar productos según la opción seleccionada
+            if (orden === 'precio-asc') { // Si se seleccionó ordenar por precio de menor a mayor
+                productosFiltrados.sort((a, b) => a.precio - b.precio); // Ordena el array de forma ascendente por precio
+            } else if (orden === 'precio-desc') { // Si se seleccionó ordenar por precio de mayor a menor
+                productosFiltrados.sort((a, b) => b.precio - a.precio); // Ordena el array de forma descendente por precio
+            } else if (orden === 'nombre-asc') { // Si se seleccionó ordenar por nombre A-Z
+                productosFiltrados.sort((a, b) => a.nombre.localeCompare(b.nombre)); // Ordena alfabéticamente de A a Z
+            } else if (orden === 'nombre-desc') { // Si se seleccionó ordenar por nombre Z-A
+                productosFiltrados.sort((a, b) => b.nombre.localeCompare(a.nombre)); // Ordena alfabéticamente de Z a A
+            }
+
+            generarProductos(productosFiltrados); // Llama a la función para mostrar los productos filtrados y ordenados
+        }
+
+        // Función que limpia todos los filtros y restaura la vista original
+        function limpiarFiltros() { 
+            document.getElementById('filtro-categoria').value = 'todas'; // Restablece el filtro de categoría a "todas"
+            document.getElementById('filtro-precio-min').value = ''; // Limpia el campo de precio mínimo
+            document.getElementById('filtro-precio-max').value = ''; // Limpia el campo de precio máximo
+            document.getElementById('filtro-orden').value = 'ninguno'; // Restablece el ordenamiento a "ninguno"
+            generarProductos(productosOriginales); // Muestra todos los productos originales sin filtros ni ordenamiento
+        }
+
+        // Función que maneja la acción de agregar un producto al carrito
+        function agregarAlCarrito(event, nombre, precio) { 
+            event.stopPropagation(); // Detiene la propagación del evento para evitar que se active otro evento del elemento padre
+            alert(`✓ "${nombre}" agregado al carrito\nPrecio: ${precio}`); // Muestra una alerta al usuario confirmando que el producto fue agregado
+            
+            // Ejemplo de lógica para implementar un carrito real (comentado):
+            // let carrito = JSON.parse(localStorage.getItem('carrito')) || []; // Obtendría el carrito guardado en localStorage o crearía uno vacío
+            // carrito.push({nombre: nombre, precio: precio}); // Agregaría el nuevo producto al array del carrito
+            // localStorage.setItem('carrito', JSON.stringify(carrito)); // Guardaría el carrito actualizado en localStorage para persistencia
+        }
+
+        // Evento que se ejecuta cuando la página termina de cargar completamente
+        window.onload = function() { 
+            generarProductos(productosOriginales); // Genera y muestra todos los productos al cargar la página por primera vez
+        };
+    </script> <!-- Fin del código JavaScript -->
+
+    <!-- Botón para volver a la página principal -->
+    <div style="text-align: center; margin-top: 30px;"> <!-- Div contenedor centrado para el botón -->
+        <a href="index.html"> <!-- Enlace que redirige a index.html (ajusta la ruta según tu estructura) -->
+            <button type="button" class="boton">Volver</button> <!-- Botón con tipo button para volver -->
+        </a> <!-- Fin del enlace -->
+    </div> <!-- Fin del div contenedor -->
+
+</body> <!-- Fin del cuerpo del documento -->
+</html> <!-- Fin del documento HTML -->

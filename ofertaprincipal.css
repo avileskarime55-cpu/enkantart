@@ -1,0 +1,110 @@
+         body {
+            font-family: 'Times New Roman', sans-serif; /* fuente del texto */
+           
+        }
+
+        /* Titulo principal de la seccion de ofertas */
+        .ofertas-titulo {
+            text-align: center; /* centrar el texto */
+            color: rgb(76, 13, 13); /* color blanco */
+            font-size: 30px; /* tamaño grande */
+            margin: 30px 0; /* margen arriba y abajo */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* sombra al texto */
+        }
+
+        /* Contenedor principal de todos los productos */
+        .productos-container {
+            max-width: 1600px; /* ancho maximo del contenedor */
+            margin: 0 auto; /* centrar el contenedor */
+            display: grid; /* usar diseño de cuadricula */
+            grid-template-columns: repeat(5, 1fr); /* 5 columnas iguales por fila */
+            gap: 20px; /* espacio entre productos */
+            padding: 20px; /* espacio interno */
+        }
+
+        /* Estilos de cada tarjeta de producto */
+        .producto {
+            background: white; /* fondo blanco */
+            border-radius: 10px; /* bordes redondeados */
+            padding: 15px; /* espacio interno */
+            text-align: center; /* texto centrado */
+            cursor: pointer; /* cursor de mano al pasar */
+            transition: all 0.3s ease; /* transicion suave para animaciones */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* sombra de la tarjeta */
+        }
+
+        /* Efecto cuando pasas el mouse por encima del producto */
+        .producto:hover {
+            transform: translateY(-10px); /* se eleva 10px */
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* sombra mas grande */
+        }
+
+        /* Estilos para las imagenes de productos */
+        .producto img {
+            width: 100%; /* ancho completo del contenedor */
+            height: 200px; /* altura fija */
+            object-fit: cover; /* ajustar imagen sin deformar */
+            border-radius: 8px; /* bordes redondeados */
+            margin-bottom: 10px; /* margen inferior */
+        }
+
+        /* Titulo de cada producto */
+        .producto h3 {
+            color: rgb(114, 6, 62); /* color morado */
+            font-size: 1.2em; /* tamaño de fuente */
+            margin: 10px 0; /* margen arriba y abajo */
+        }
+
+        /* Precio anterior tachado */
+        .precio-anterior {
+            color: #999; /* color gris */
+            text-decoration: line-through; /* texto tachado */
+            font-size: 0.9em; /* tamaño pequeño */
+        }
+
+        /* Precio de oferta destacado */
+        .precio-oferta {
+            color: rgb(24, 14, 98); /* color azul oscuro */
+            font-size: 1.5em; /* tamaño grande */
+            font-weight: bold; /* texto en negrita */
+            margin: 10px 0; /* margen arriba y abajo */
+        }
+
+        /* Etiqueta de descuento */
+        .descuento {
+            background: red; /* fondo rojo */
+            color: white; /* texto blanco */
+            padding: 5px 10px; /* espacio interno */
+            border-radius: 5px; /* bordes redondeados */
+            font-size: 0.9em; /* tamaño de fuente */
+            display: inline-block; /* mostrar en linea */
+        }
+
+        /* Responsive: pantallas medianas - 4 productos por fila */
+        @media (max-width: 1400px) {
+            .productos-container {
+                grid-template-columns: repeat(4, 1fr); /* 4 columnas */
+            }
+        }
+
+        /* Responsive: tablets - 3 productos por fila */
+        @media (max-width: 1024px) {
+            .productos-container {
+                grid-template-columns: repeat(3, 1fr); /* 3 columnas */
+            }
+        }
+
+        /* Responsive: moviles grandes - 2 productos por fila */
+        @media (max-width: 768px) {
+            .productos-container {
+                grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+                gap: 15px; /* menos espacio entre productos */
+            }
+        }
+
+        /* Responsive: moviles pequeños - 1 producto por fila */
+        @media (max-width: 480px) {
+            .productos-container {
+                grid-template-columns: 1fr; /* 1 columna */
+            }
+        }

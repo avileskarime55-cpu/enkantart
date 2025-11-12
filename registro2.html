@@ -1,0 +1,187 @@
+<!DOCTYPE html> <!-- Declara que el documento usa HTML5 -->
+<html lang="es"> <!-- Define el idioma del contenido como español -->
+<head>
+    <meta charset="UTF-8"> <!-- Especifica la codificación de caracteres (permite acentos, ñ, etc.) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Hace que la página sea adaptable a móviles -->
+    <title>Registro</title> <!-- Título que aparece en la pestaña del navegador -->
+    <style>
+        /* Estilos generales de la página */
+        body {
+            font-family: Arial, sans-serif; /* Fuente del texto */
+            background-color: #df6060; /* Color de fondo */
+        }
+        
+        /* Contenedor principal del formulario */
+        .formulario {
+            background-color: rgb(149, 255, 0); /* Fondo verde claro */
+            padding: 30px; /* Espaciado interno */
+            border-radius: 8px; /* Bordes redondeados */
+            max-width: 500px; /* Ancho máximo */
+            margin: 0 auto; /* Centrado horizontal */
+            box-shadow: 0 2px 5px rgba(171, 47, 117, 0.1); /* Sombra ligera */
+        }
+        
+        /* Título del formulario */
+        h2 {
+            text-align: center; /* Centra el texto */
+            color: #a32c60; /* Color del título */
+        }
+        
+        /* Configura la tabla del formulario */
+        table {
+            width: 100%; /* Ocupa todo el ancho disponible */
+        }
+        
+        /* Espaciado entre celdas */
+        td {
+            padding: 8px;
+        }
+        
+        /* Estilo de los textos de los campos */
+        label {
+            font-weight: bold; /* Negrita */
+            color: #be6913; /* Color marrón */
+        }
+        
+        /* Campos de texto y select */
+        input, select {
+            width: 100%; /* Ocupa todo el ancho de la celda */
+            padding: 8px; /* Espaciado interno */
+            border: 1px solid #ddd; /* Borde gris claro */
+            box-sizing: border-box; /* Incluye el padding dentro del ancho total */
+        }
+        
+        /* Estilo general de los botones */
+        .boton {
+            background-color: #0e5cc2; /* Azul principal */
+            color: white; /* Texto blanco */
+            padding: 10px 20px; /* Tamaño del botón */
+            border: none; /* Sin borde */
+            border-radius: 4px; /* Bordes redondeados */
+            cursor: pointer; /* Muestra el cursor de “mano” */
+            margin: 5px; /* Separación entre botones */
+        }
+        
+        /* Efecto al pasar el ratón sobre el botón */
+        .boton:hover {
+            background-color: #e11919; /* Cambia a rojo al pasar el cursor */
+        }
+        
+        /* Centra los botones o texto */
+        .centro {
+            text-align: center;
+        }
+        
+        /* Mensajes de éxito o error */
+        .mensaje {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            text-align: center;
+        }
+        
+        /* Mensaje de éxito */
+        .exito {
+            background-color: #d4edda; /* Verde claro */
+            color: #155724; /* Texto verde oscuro */
+            border: 1px solid #c3e6cb;
+        }
+        
+        /* Mensaje de error */
+        .error {
+            background-color: #f8d7da; /* Rojo claro */
+            color: #721c24; /* Texto rojo oscuro */
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="formulario"> <!-- Contenedor principal del formulario -->
+        <h2>Crea tu Cuenta AQUI</h2>
+        
+        <!-- Formulario que enviará los datos al archivo procesar_registro.php mediante el método POST -->
+        <form action="procesar_registro.php" method="POST" onsubmit="return validarFormulario()">
+            <table> <!-- Se usa una tabla para ordenar los campos -->
+                <tr>
+                    <td>
+                        <label>Nombre:</label> <!-- Etiqueta del campo -->
+                        <input type="text" name="nombre" placeholder="Tu nombre" required> <!-- Campo de texto obligatorio -->
+                    </td>
+                    <td>
+                        <label>Apellidos:</label>
+                        <input type="text" name="apellidos" placeholder="Tus apellidos" required>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <label>Fecha de Nacimiento:</label>
+                        <input type="date" name="fecha_nacimiento" required> <!-- Selector de fecha -->
+                    </td>
+                    <td>
+                        <label>Edad:</label>
+                        <input type="number" name="edad" placeholder="Tu edad actual" min="1" max="120" required> <!-- Campo numérico -->
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <label>Teléfono:</label>
+                        <input type="tel" name="telefono" placeholder="10 dígitos" pattern="[0-9]{10}" required> <!-- Validación de 10 números -->
+                    </td>
+                    <td>
+                        <label>Género:</label>
+                        <select name="genero" required> <!-- Lista desplegable -->
+                            <option value="">Seleccionar</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="femenino">Femenino</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td colspan="2">
+                        <label>Dirección:</label>
+                        <input type="text" name="direccion" placeholder="Tu dirección completa" required>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>
+                        <label>Usuario:</label>
+                        <input type="text" name="usuario" placeholder="Nombre de usuario" minlength="4" required>
+                    </td>
+                    <td>
+                        <label>Correo:</label>
+                        <input type="email" name="correo" placeholder="correo@ejemplo.com" required> <!-- Campo de tipo correo -->
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td colspan="2">
+                        <label>Contraseña:</label>
+                        <input type="password" name="contrasena" placeholder="Tu contraseña" minlength="6" required> <!-- Campo tipo contraseña -->
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td colspan="2" class="centro"> <!-- Centra los botones -->
+                        <button type="submit" class="boton">Crear Cuenta</button> <!-- Envía el formulario -->
+                        <a href="iniciarsesion.html"> <!-- Enlace al login -->
+                            <button type="button" class="boton">Volver</button> <!-- Botón para volver sin enviar datos -->
+                        </a>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+    <script>
+        function validarFormulario() {
+            // Aquí se podría agregar una validación extra con JavaScript antes de enviar
+            return true; // Si retorna true, el formulario se envía
+        }
+    </script>
+</body>
+</html>

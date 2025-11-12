@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+
+
+    <title> Enkant Art </title>
+
+    <style>
+
+        body {
+            font-family: 'Times New Roman', sans-serif;
+            background: rgb(163, 191, 232)  /* degradado morado */
+
+        }
+
+        img {
+            width: 165px;
+            height: 80px ;
+        }
+
+
+        .div1 h1 {
+            color: rgb(114, 6, 62); /* color morado para el titulo principal */
+            font-size: 2.2em; /* tamaño de fuente grande */
+            margin: 10px 0; /* margen vertical de 10px */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* sombra al texto */
+        }
+
+        .div1 h2 {
+            color: rgb(24, 14, 98); /* color azul para subtitulo */
+            font-size: 1.4em; /* tamaño de fuente mediano */
+            margin: 8px 0; /* margen vertical de 8px */
+        }
+
+        .div1 h3 {
+            color: rgb(114, 6, 62); /* color morado para subtitulo menor */
+            font-size: 1.2em; /* tamaño de fuente un poco menor */
+            margin: 5px 0; /* margen vertical de 5px */
+        }
+
+        .div1 {
+        background: linear-gradient(135deg, #ffe3a6 0%, #4da4e2 100%);
+        padding: 15px 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+        }
+
+
+
+        nav {   /* aqui le doy caracteristicas al nav de navegacion principal*/
+            background-color: rgb(27, 33, 92);
+            padding: 10px;
+            position: relative;
+            top: 0px; /* CAMBIO: Era 35px, ahora 0 para pegarlo al header */
+            left: 0px;
+            margin: 0px; /* Agregado para eliminar margen por defecto */
+        }
+         nav a:hover { /* este es para el efecto de los apartados en la barra de navegacion*/
+            background-color: rgb(78, 136, 221); /* cuando pasemos el mouse por el apartado, el fondo cambia a azul */
+        }
+        nav ul {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            list-style: none; /*elimina los puntos predeterminados de las listas  */ 
+            margin: 0; /* indica que no tiene margen alguno*/ 
+            padding: 0; /*ponemos el rellno en 0, sin nada */
+            display: flex; /* ponemos la facilidad como flexible para diseños */ 
+            justify-content: center; /* justificamos el contenido  */ 
+        }
+        nav a {  /* estas son las caracteristicas para lo que incluya un "a"*/
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            color: white;  /* los enlaces seran de color blanco */
+            text-decoration: none;  /* sin texto decorado */
+            padding: 10px 20px ; /* con un espacio al deredor de 10 pixeles x20*/
+            margin: 10px 5px;   /* con algunas medidas de margenes*/
+        }
+        
+        p {
+            color: white; /* texto blanco */
+            line-height: 1.5; /* espaciado entre lineas */
+            margin: 10px 0; /* margen vertical */
+            padding: 0 10px; /* un poco de espacio horizontal */
+        }
+
+        /* Estilos sencillos para el footer */
+        footer {
+            background: rgb(114, 6, 62); /* fondo morado */
+            color: white; /* texto blanco */
+            text-align: center; /* texto centrado */
+            padding: 20px; /* relleno interno */
+            margin-top: 30px; /* margen superior */
+        }
+
+        footer p {
+            margin: 5px 0; /* margen reducido */
+        }
+        
+
+       
+        /* Contenedor del carrusel con botones */
+        .carousel-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0px 0 40px 0;
+        }
+
+        /* Botones de navegacion del carrusel */
+        .carousel-btn {
+            background-color: rgba(255, 255, 255, 0.8); /* fondo semi-transparente blanco */
+            border: none; /* sin borde */
+            color: rgb(24, 14, 98); /* texto azul oscuro */
+            font-size: 24px; /* tamaño de fuente grande */
+            padding: 15px 20px; /* relleno interno */
+            cursor: pointer; /* cursor de mano al pasar por encima */
+            border-radius: 50%; /* botones circulares */
+            margin: 0 20px; /* margen horizontal */
+            transition: all 0.3s ease; /* transicion suave */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* sombra */
+            z-index: 10; /* para que aparezcan encima del carrusel */
+        }
+
+        /* Efecto hover para los botones */
+        .carousel-btn:hover {
+            background-color: rgb(158, 82, 82); /* fondo blanco completo al pasar mouse */
+            transform: scale(1.1); /* se agranda ligeramente */
+        }
+
+        /* Boton deshabilitado */
+        .carousel-btn:disabled {
+            opacity: 0.5; /* transparencia cuando esta deshabilitado */
+            cursor: not-allowed; /* cursor de no permitido */
+        }
+
+        /* el contenedor del carrusel */
+            .carousel {
+            width: 1500px;
+            height: 310px;
+            margin: 0 auto;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: margin-left 0.5s ease;
+        }
+
+        .carousel-images img {
+            width: 1500px;   /* mismo ancho del carrusel */
+            height: 310px;   /* misma altura */
+            object-fit: none;  /* no cambia ni ajusta la imagen */
+            border-radius: 10px;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        /* Indicadores de posicion del carrusel */
+        .carousel-indicators {
+            display: flex; /* organizacion flexible */
+            justify-content: center; /* centrado */
+            margin-top: 20px; /* margen superior */
+        }
+
+        /* Cada indicador individual */
+        .indicator {
+            width: 12px; /* ancho del indicador */
+            height: 12px; /* altura del indicador */
+            border-radius: 50%; /* forma circular */
+            background-color: rgba(255, 255, 255, 0.5); /* fondo semi-transparente */
+            margin: 0 5px; /* margen horizontal */
+            cursor: pointer; /* cursor de mano */
+            transition: background-color 0.3s ease; /* transicion suave */
+        }
+
+        /* Indicador activo */
+        .indicator.active {
+            background-color: #FFD700; /* color dorado cuando esta activo */
+        }
+
+        /* Responsividad para pantallas pequeñas */
+        @media (max-width: 768px) {
+            .carousel {
+                width: 90%; /* ancho del 90% en pantallas pequeñas */
+                max-width: 450px; /* ancho maximo en moviles */
+                height: 600px; /* altura reducida */
+            }
+            
+            .carousel-images {
+                width: 2250px; /* ancho ajustado para 5 imagenes de 450px */
+            }
+            
+            .carousel-images img {
+                width: 450px; /* ancho reducido de imagenes */
+                height: 600px; /* altura reducida */
+            }
+
+            .carousel-btn {
+                font-size: 18px; /* tamaño de fuente menor */
+                padding: 10px 15px; /* relleno reducido */
+                margin: 0 10px; /* margen reducido */
+            }
+        }
+
+
+                /* Estilos del Footer */
+        footer {
+            background: linear-gradient(135deg, #6798f3 0%, #6798f3 100%);
+            color: white;
+            padding: 60px 20px 20px;
+        }
+
+        .footer-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            color: #3d0101;
+        }
+
+        /* Línea divisoria */
+        .footer-bottom {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .footer-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+            .icono-perfil {
+        font-size: 24px;
+        padding: 8px 12px;
+        background: #87CEEB;
+        border-radius: 50%;
+        text-decoration: none;
+        transition: all 0.3s;
+        margin-left: 15px;
+    }
+
+    .icono-perfil:hover {
+        transform: scale(1.1);
+        background: #6bb8db;
+    }
+        /* Botón para agregar al carrito */
+    .btn-carrito {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 6px 12px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+
+    .btn-carrito:hover {
+        background-color: #45a049;
+    }
+
+
+         
+    </style>
+
+
+<!-- AQUI ES LA CONEXION DEL CSS-->
+<link rel="stylesheet" href="ESTILOSBIENVENIDA.css">
+
+<link rel="stylesheet" href="estilosmenuprincipal.css"> <!-- Vincula el archivo CSS externo -->
+
+<link rel="stylesheet" href="ofertaprincipal.css">
+
+    </head>
+
+    <body>
+
+<!-- BANNER SUPERIOR -->
+<div class="banner-top">
+  Somos una tienda en línea, acerca de productos artisticos. 
+</div>
+
+<!-- HEADER PRINCIPAL (MODIFICADO: contenido del header reordenado y corregido) -->
+<header>
+  <div class="header-container" style="display:flex; align-items:center; justify-content:space-between; padding:10px 20px;">
+    <!-- Logo (Izquierda) -->
+    <div class="header-left" style="display:flex; align-items:center; gap:10px;">
+      <div class="logo"> 
+        <img src="logoenk.png" alt="nuestro logo">
+      </div>
+      <div class="div1">
+        <h1>Enkant Art</h1>
+      </div>
+    </div>
+
+    <!-- Barra de Búsqueda (Centro) -->
+    <div class="header-center" style="flex:1; display:flex; justify-content:center;">
+      <div class="search-bar">
+        <input type="text" placeholder="Encuentra todo para crear..." id="searchInput">
+        <button onclick="buscar()">🔍</button>
+      </div>
+    </div>
+
+    <!-- Derecha: Login, Carrito, Dirección, Ayuda (REORDENADO y corregido) -->
+    <div class="header-right" style="display:flex; align-items:center; gap:12px;">
+      <!-- Iniciar Sesión -->
+      <a href="iniciarsesion.html">
+        <button class="login-btn">👤 Iniciar sesión</button>
+        <form action="login.php" method="POST"></form>
+      </a>
+
+      
+      <!-- Carrito -->
+      <div class="cart-container" style="cursor:pointer; display:flex; align-items:center; gap:6px;">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-count">0</span>
+      </div>
+
+      <!-- Perfil (corregido) -->
+      <a href="http://localhost/perfil.php" class="icono-perfil" title="Perfil">
+        👤
+      </a>
+
+      <!-- Dirección (ahora es un botón que abre el modal) -->
+      <div class="location-section" style="cursor:pointer; display:flex; align-items:center; gap:6px;" onclick="abrirVentanaDireccion()">
+        <span class="location-icon">📍</span>
+        <span>Agregar dirección</span>
+      </div>
+
+      <!-- Ayuda y Soporte (reubicado y arreglado) -->
+      <div class="help-section" style="cursor:pointer; display:flex; align-items:center; gap:6px;" onclick="window.location.href='ayuda.html'">
+        <span class="help-icon">❓</span>
+        <span>Ayuda y Soporte</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- comienza lo de la barra de navegación -->
+    <nav>
+        <ul>
+            <li><a href="file:///C:/xampp/htdocs/PINTURAS.html">PINTURAS</a></li>
+            <li><a href="HERRAMIENTAS.html">HERRAMIENTAS Y PINCELES</a></li>
+            <li><a href="SOPORTES.html">SOPORTES</a></li>
+            <li><a href="PARADIBUJO.html">PARA EL DIBUJO</a></li>
+            <li><a href="ESCULTURAYMODE.html">ESCULTURA Y MODELADO</a></li>
+            <li><a href="MANUALIDADES.html">MANUALIDADES</a></li>
+            <li><a href="KITS.html">KITS TODO EN UNO</a></li>
+        </ul>
+    </nav>
+
+    <br>
+
+<!-- MODAL PARA AGREGAR DIRECCIÓN (FORMULARIO DE DIRECCIÓN/ENVÍO) -->
+<!-- Este modal solo se muestra al hacer click en el botón "Agregar dirección" del header -->
+<div id="direccionModal" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.4); z-index:1000; width:320px;">
+  <!-- Comentarios: Este formulario es simple y numérico como pediste. Puedes añadir campos adicionales (calle, municipio, cp) aquí si lo deseas. -->
+  <h3>Agregar dirección / envío</h3>
+  <form id="formDireccion" onsubmit="event.preventDefault(); guardarDireccion();">
+    <!-- Número (solicitado como número). Si en tu BD necesitas más campos, agrégalos y ajusta guardar_direccion.php -->
+    <label for="numeroDireccion">Número / Código:</label><br>
+    <input type="number" id="numeroDireccion" name="numeroDireccion" placeholder="Ej: 123" required style="width:100%; padding:6px; margin-top:6px;"><br><br>
+
+    <!-- Campo opcional para referencia -->
+    <label for="referencia">Referencia (opcional):</label><br>
+    <input type="text" id="referencia" name="referencia" placeholder="Ej: Interior 2, entre calles" style="width:100%; padding:6px; margin-top:6px;"><br><br>
+
+    <div style="display:flex; justify-content:space-between; gap:10px;">
+      <button type="submit">Guardar</button>
+      <button type="button" onclick="cerrarVentanaDireccion()">Cancelar</button>
+    </div>
+  </form>
+</div>
+
+<!-- Fondo semitransparente para modal (se añade/remueve via JS) -->
+<div id="modalOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.3); z-index:900;"></div>
+
+        <!-- Contenedor del carrusel con botones -->
+        <div class="carousel-container">
+
+            <!-- Boton para ir a la imagen anterior -->
+            <button class="carousel-btn" id="prevBtn" onclick="cambiarImagen(-1)">❮</button>
+
+            <!-- aqui esta el carrusel de 5 imágenes -->
+            <div class="carousel">
+                <div class="carousel-images" id="carousel">
+
+                        <a href="ofertasdeproductos.html">
+                    <img src="carrusel1.png" >
+                        </a>
+
+                    <img src="pinturasacrilicasofertas.jpg" >
+                    <img src="ofertadepinceles.jpg" >
+                    <img src="lienzosoferta.jpg" >
+                    <img src="ofertadepinceleofes.jpg">
+                </div>
+            </div>
+
+            <!-- Boton para ir a la imagen siguiente -->
+            <button class="carousel-btn" id="nextBtn" onclick="cambiarImagen(1)">❯</button>
+
+        </div>
+
+        <!-- Indicadores de posicion -->
+        <div class="carousel-indicators">
+            <span class="indicator active" onclick="irAImagen(0)"></span>
+            <span class="indicator" onclick="irAImagen(1)"></span>
+            <span class="indicator" onclick="irAImagen(2)"></span>
+            <span class="indicator" onclick="irAImagen(3)"></span>
+            <span class="indicator" onclick="irAImagen(4)"></span>
+        </div>
+
+    </div>
+
+    <script>
+        /* comenzamos el script que es para insertar codigo javascript*/
+  
+        let imagenActual = 0; /* Variable que guarda el número de la imagen que se está mostrando (0, 1, 2, 3 o 4).*/
+        const carrusel = document.getElementById('carousel'); /* Obtenemos el carrusel del HTML para controlarlo*/
+        const totalImagenes = 5; /* numero total de imagenes en el carrusel */
+
+        /* Función que cambia la imagen según la dirección */
+        function cambiarImagen(direccion) {
+            imagenActual += direccion; /* cambiamos el numero de imagen segun la direccion */
+            
+            /* Verificamos los limites del carrusel */
+            if (imagenActual < 0) { /* si vamos antes de la primera imagen */
+                imagenActual = totalImagenes - 1; /* vamos a la ultima imagen */
+            } else if (imagenActual >= totalImagenes) { /* si vamos despues de la ultima imagen */
+                imagenActual = 0; /* volvemos a la primera imagen */
+            }
+            
+            actualizarCarrusel(); /* llamamos la funcion para actualizar el carrusel */
+        }
+
+        /* Función para ir directamente a una imagen específica */
+        function irAImagen(numeroImagen) {
+            imagenActual = numeroImagen; /* establecemos la imagen actual */
+            actualizarCarrusel(); /* actualizamos el carrusel */
+        }
+
+        /* Función que actualiza la posición del carrusel y los indicadores */
+        function actualizarCarrusel() {
+            /* Movemos el carrusel: cada imagen mide 900px*/
+         carrusel.style.marginLeft = '-' + (imagenActual * 1500) + 'px';
+            
+            /* Actualizamos los indicadores */
+            const indicadores = document.querySelectorAll('.indicator'); /* obtenemos todos los indicadores */
+            indicadores.forEach((indicador, index) => { /* recorremos cada indicador */
+                if (index === imagenActual) { /* si el indice coincide con la imagen actual */
+                    indicador.classList.add('active'); /* añadimos la clase activa */
+                } else {
+                    indicador.classList.remove('active'); /* removemos la clase activa */
+                }
+            });
+
+            /* Actualizamos el estado de los botones */
+            document.getElementById('prevBtn').disabled = false; /* siempre habilitamos botones para permitir ciclo completo */
+            document.getElementById('nextBtn').disabled = false; /* siempre habilitamos botones para permitir ciclo completo */
+        }
+
+        /* Inicializamos el carrusel al cargar la página */
+        window.onload = function() {
+            actualizarCarrusel(); /* actualizamos el estado inicial del carrusel */
+        }
+
+        // =============================
+        // FUNCIONES DEL MODAL DE DIRECCION
+        // Comentarios: abrirVentanaDireccion / cerrarVentanaDireccion / guardarDireccion
+        // =============================
+        function abrirVentanaDireccion() {
+          document.getElementById('direccionModal').style.display = 'block';
+          document.getElementById('modalOverlay').style.display = 'block';
+        }
+        function cerrarVentanaDireccion() {
+          document.getElementById('direccionModal').style.display = 'none';
+          document.getElementById('modalOverlay').style.display = 'none';
+        }
+
+        function guardarDireccion() {
+          // Obtenemos valores del formulario
+          const numero = document.getElementById('numeroDireccion').value.trim();
+          const referencia = document.getElementById('referencia').value.trim();
+
+          if (!numero) {
+            alert('Por favor ingresa un número de dirección válido');
+            return;
+          }
+
+          // Envío por fetch a guardar_direccion.php (debes crear ese endpoint en el servidor)
+          const data = new URLSearchParams();
+          data.append('numero', numero);
+          data.append('referencia', referencia);
+
+          fetch('guardar_direccion.php', {
+            method: 'POST',
+            body: data,
+          })
+          .then(resp => resp.text())
+          .then(text => {
+            alert(text);
+            // limpiar formulario
+            document.getElementById('formDireccion').reset();
+            cerrarVentanaDireccion();
+          })
+          .catch(err => {
+            console.error(err);
+            alert('Ocurrió un error al guardar la dirección');
+          });
+        }
+
+        // Función placeholder para buscar (no modificada)
+        function buscar() {
+          const q = document.getElementById('searchInput').value;
+          alert('Buscar: ' + q);
+        }
+
+
+        // Carrito de compras
+let carrito = [];
+
+function agregarAlCarrito(event, nombre, precio) {
+    event.stopPropagation(); // Evita que se active el onclick del div del producto
+    carrito.push({nombre, precio});
+    actualizarContadorCarrito();
+    alert(nombre + " se agregó al carrito.");
+}
+
+function actualizarContadorCarrito() {
+    const contador = document.querySelector('.cart-count');
+    contador.textContent = carrito.length;
+}
+
+// Mostrar carrito al hacer clic en el icono
+document.querySelector('.cart-container').addEventListener('click', () => {
+    if (carrito.length === 0) {
+        alert("Tu carrito está vacío.");
+    } else {
+        let mensaje = "Carrito de compras:\n\n";
+        carrito.forEach((item, index) => {
+            mensaje += (index+1) + ". " + item.nombre + " - $" + item.precio + "\n";
+        });
+        mensaje += "\nTotal: $" + carrito.reduce((acc, item) => acc + item.precio, 0);
+        alert(mensaje);
+    }
+});
+
+    </script>
+
+<br>
+<!-- AQUI ES LO NUEVO DEL CSS 1-->
+<center>
+    <div class="welcome-container">
+        <h2 class="welcome-title">
+            <span>B</span><span>I</span><span>E</span><span>N</span><span>V</span><span>E</span><span>N</span><span>I</span><span>D</span><span>@</span>
+            <span> </span>
+            <span>A</span><span>L</span>
+            <span> </span>
+            <span>E</span><span>N</span><span>C</span><span>A</span><span>N</span><span>T</span><span>O</span>
+            <span> </span>
+            <span>D</span><span>E</span>
+            <span> </span>
+            <span>L</span><span>A</span>
+            <span> </span>
+            <span>V</span><span>I</span><span>D</span><span>A</span>
+            <span> </span>
+            <span>A</span><span>R</span><span>T</span><span>Í</span><span>S</span><span>T</span><span>I</span><span>C</span><span>A</span><span>.</span>
+            <span> </span>
+            <span>N</span><span>U</span><span>E</span><span>S</span><span>T</span><span>R</span><span>A</span>
+            <span> </span>
+            <span>T</span><span>I</span><span>E</span><span>N</span><span>D</span><span>A</span>
+            <span> </span>
+            <span>E</span><span>N</span><span>K</span><span>A</span><span>N</span><span>T</span>
+            <span> </span>
+            <span>A</span><span>R</span><span>T</span>
+        </h2>
+    </div>
+</center>
+
+<!-- The rest of the body (productos, footer) remains identical to original file -->
+
+
+    <!-- Titulo principal de la seccion -->
+    <h2 class="ofertas-titulo">🎨 PRODUCTOS EN OFERTA 🎨</h2>
+
+    <!-- Contenedor principal que organiza todos los productos en cuadricula -->
+    <div class="productos-container">
+        
+        <!-- FILA 1: Primeros 5 productos -->
+        
+        <!-- Producto 1: al hacer click llama la funcion irProducto() -->
+         <a href="ventaoferta1.html">
+        <div class="producto" onclick="irProducto('producto1.html')">
+            <img src="" alt="Producto 1"> <!-- imagen del producto -->
+            <h3>Pintura Acrílica Set</h3> <!-- nombre del producto -->
+            <span class="descuento">-30%</span> <!-- etiqueta de descuento -->
+            <p class="precio-anterior">$500</p> <!-- precio original tachado -->
+            <p class="precio-oferta">$350</p> <!-- precio con descuento -->
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div></a>
+
+        <!-- Producto 2 -->
+        <div class="producto" onclick="irProducto('producto2.html')">
+            <img src="" alt="Producto 2">
+            <h3>Set de Pinceles</h3>
+            <span class="descuento">-25%</span>
+            <p class="precio-anterior">$300</p>
+            <p class="precio-oferta">$225</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="producto" onclick="irProducto('producto3.html')">
+            <img src="" alt="Producto 3">
+            <h3>Lienzo 50x70cm</h3>
+            <span class="descuento">-20%</span>
+            <p class="precio-anterior">$250</p>
+            <p class="precio-oferta">$200</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 4 -->
+        <div class="producto" onclick="irProducto('producto4.html')">
+            <img src="" alt="Producto 4">
+            <h3>Acuarelas Premium</h3>
+            <span class="descuento">-35%</span>
+            <p class="precio-anterior">$600</p>
+            <p class="precio-oferta">$390</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 5 -->
+        <div class="producto" onclick="irProducto('producto5.html')">
+            <img src="" alt="Producto 5">
+            <h3>Kit Completo Arte</h3>
+            <span class="descuento">-40%</span>
+            <p class="precio-anterior">$1000</p>
+            <p class="precio-oferta">$600</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- FILA 2: Siguientes 5 productos -->
+        
+        <!-- Producto 6 -->
+        <div class="producto" onclick="irProducto('producto6.html')">
+            <img src="" alt="Producto 6">
+            <h3>Pinturas al Óleo</h3>
+            <span class="descuento">-28%</span>
+            <p class="precio-anterior">$700</p>
+            <p class="precio-oferta">$504</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 7 -->
+        <div class="producto" onclick="irProducto('producto7.html')">
+            <img src="" alt="Producto 7">
+            <h3>Paleta de Madera</h3>
+            <span class="descuento">-15%</span>
+            <p class="precio-anterior">$150</p>
+            <p class="precio-oferta">$127</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 8 -->
+        <div class="producto" onclick="irProducto('producto8.html')">
+            <img src="" alt="Producto 8">
+            <h3>Caballete Profesional</h3>
+            <span class="descuento">-22%</span>
+            <p class="precio-anterior">$800</p>
+            <p class="precio-oferta">$624</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 9 -->
+        <div class="producto" onclick="irProducto('producto9.html')">
+            <img src="" alt="Producto 9">
+            <h3>Lápices de Colores</h3>
+            <span class="descuento">-18%</span>
+            <p class="precio-anterior">$400</p>
+            <p class="precio-oferta">$328</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 10 -->
+        <div class="producto" onclick="irProducto('producto10.html')">
+            <img src="" alt="Producto 10">
+            <h3>Set Carboncillo</h3>
+            <span class="descuento">-25%</span>
+            <p class="precio-anterior">$200</p>
+            <p class="precio-oferta">$150</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+        
+    </div> <!-- cierre del contenedor de productos -->
+
+    
+    <!-- Titulo principal de la seccion -->
+    <h2 class="ofertas-titulo">🎨 PRODUCTOS CASI AGOTADOS 🎨</h2>
+
+    <!-- Contenedor principal que organiza todos los productos en cuadricula -->
+    <div class="productos-container">
+        
+        <!-- FILA 1: Primeros 5 productos -->
+        
+        <!-- Producto 1: al hacer click llama la funcion irProducto() -->
+         <a href="ventaoferta1.html">
+        <div class="producto" onclick="irProducto('producto1.html')">
+            <img src="" alt="Producto 1"> <!-- imagen del producto -->
+            <h3>Pintura Acrílica Set</h3> <!-- nombre del producto -->
+            <span class="descuento">-30%</span> <!-- etiqueta de descuento -->
+            <p class="precio-anterior">$500</p> <!-- precio original tachado -->
+            <p class="precio-oferta">$350</p> <!-- precio con descuento -->
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div></a>
+
+        <!-- Producto 2 -->
+        <div class="producto" onclick="irProducto('producto2.html')">
+            <img src="" alt="Producto 2">
+            <h3>Set de Pinceles</h3>
+            <span class="descuento">-25%</span>
+            <p class="precio-anterior">$300</p>
+            <p class="precio-oferta">$225</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="producto" onclick="irProducto('producto3.html')">
+            <img src="" alt="Producto 3">
+            <h3>Lienzo 50x70cm</h3>
+            <span class="descuento">-20%</span>
+            <p class="precio-anterior">$250</p>
+            <p class="precio-oferta">$200</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 4 -->
+        <div class="producto" onclick="irProducto('producto4.html')">
+            <img src="" alt="Producto 4">
+            <h3>Acuarelas Premium</h3>
+            <span class="descuento">-35%</span>
+            <p class="precio-anterior">$600</p>
+            <p class="precio-oferta">$390</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 5 -->
+        <div class="producto" onclick="irProducto('producto5.html')">
+            <img src="" alt="Producto 5">
+            <h3>Kit Completo Arte</h3>
+            <span class="descuento">-40%</span>
+            <p class="precio-anterior">$1000</p>
+            <p class="precio-oferta">$600</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- FILA 2: Siguientes 5 productos -->
+        
+        <!-- Producto 6 -->
+        <div class="producto" onclick="irProducto('producto6.html')">
+            <img src="" alt="Producto 6">
+            <h3>Pinturas al Óleo</h3>
+            <span class="descuento">-28%</span>
+            <p class="precio-anterior">$700</p>
+            <p class="precio-oferta">$504</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 7 -->
+        <div class="producto" onclick="irProducto('producto7.html')">
+            <img src="" alt="Producto 7">
+            <h3>Paleta de Madera</h3>
+            <span class="descuento">-15%</span>
+            <p class="precio-anterior">$150</p>
+            <p class="precio-oferta">$127</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 8 -->
+        <div class="producto" onclick="irProducto('producto8.html')">
+            <img src="" alt="Producto 8">
+            <h3>Caballete Profesional</h3>
+            <span class="descuento">-22%</span>
+            <p class="precio-anterior">$800</p>
+            <p class="precio-oferta">$624</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 9 -->
+        <div class="producto" onclick="irProducto('producto9.html')">
+            <img src="" alt="Producto 9">
+            <h3>Lápices de Colores</h3>
+            <span class="descuento">-18%</span>
+            <p class="precio-anterior">$400</p>
+            <p class="precio-oferta">$328</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 10 -->
+        <div class="producto" onclick="irProducto('producto10.html')">
+            <img src="" alt="Producto 10">
+            <h3>Set Carboncillo</h3>
+            <span class="descuento">-25%</span>
+            <p class="precio-anterior">$200</p>
+            <p class="precio-oferta">$150</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+        
+    </div> <!-- cierre del contenedor de productos -->
+
+    
+    <!-- Titulo principal de la seccion -->
+    <h2 class="ofertas-titulo">🎨 PRODUCTOS QUE TE RECOMENDAMOS... 🎨</h2>
+
+    <!-- Contenedor principal que organiza todos los productos en cuadricula -->
+    <div class="productos-container">
+        
+        <!-- FILA 1: Primeros 5 productos -->
+        
+        <!-- Producto 1: al hacer click llama la funcion irProducto() -->
+         <a href="ventaoferta1.html">
+        <div class="producto" onclick="irProducto('producto1.html')">
+            <img src="" alt="Producto 1"> <!-- imagen del producto -->
+            <h3>Pintura Acrílica Set</h3> <!-- nombre del producto -->
+            <span class="descuento">-30%</span> <!-- etiqueta de descuento -->
+            <p class="precio-anterior">$500</p> <!-- precio original tachado -->
+            <p class="precio-oferta">$350</p> <!-- precio con descuento -->
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div></a>
+
+        <!-- Producto 2 -->
+        <div class="producto" onclick="irProducto('producto2.html')">
+            <img src="" alt="Producto 2">
+            <h3>Set de Pinceles</h3>
+            <span class="descuento">-25%</span>
+            <p class="precio-anterior">$300</p>
+            <p class="precio-oferta">$225</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 3 -->
+        <div class="producto" onclick="irProducto('producto3.html')">
+            <img src="" alt="Producto 3">
+            <h3>Lienzo 50x70cm</h3>
+            <span class="descuento">-20%</span>
+            <p class="precio-anterior">$250</p>
+            <p class="precio-oferta">$200</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 4 -->
+        <div class="producto" onclick="irProducto('producto4.html')">
+            <img src="" alt="Producto 4">
+            <h3>Acuarelas Premium</h3>
+            <span class="descuento">-35%</span>
+            <p class="precio-anterior">$600</p>
+            <p class="precio-oferta">$390</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 5 -->
+        <div class="producto" onclick="irProducto('producto5.html')">
+            <img src="" alt="Producto 5">
+            <h3>Kit Completo Arte</h3>
+            <span class="descuento">-40%</span>
+            <p class="precio-anterior">$1000</p>
+            <p class="precio-oferta">$600</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- FILA 2: Siguientes 5 productos -->
+        
+        <!-- Producto 6 -->
+        <div class="producto" onclick="irProducto('producto6.html')">
+            <img src="" alt="Producto 6">
+            <h3>Pinturas al Óleo</h3>
+            <span class="descuento">-28%</span>
+            <p class="precio-anterior">$700</p>
+            <p class="precio-oferta">$504</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 7 -->
+        <div class="producto" onclick="irProducto('producto7.html')">
+            <img src="" alt="Producto 7">
+            <h3>Paleta de Madera</h3>
+            <span class="descuento">-15%</span>
+            <p class="precio-anterior">$150</p>
+            <p class="precio-oferta">$127</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 8 -->
+        <div class="producto" onclick="irProducto('producto8.html')">
+            <img src="" alt="Producto 8">
+            <h3>Caballete Profesional</h3>
+            <span class="descuento">-22%</span>
+            <p class="precio-anterior">$800</p>
+            <p class="precio-oferta">$624</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 9 -->
+        <div class="producto" onclick="irProducto('producto9.html')">
+            <img src="" alt="Producto 9">
+            <h3>Lápices de Colores</h3>
+            <span class="descuento">-18%</span>
+            <p class="precio-anterior">$400</p>
+            <p class="precio-oferta">$328</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+
+        <!-- Producto 10 -->
+        <div class="producto" onclick="irProducto('producto10.html')">
+            <img src="" alt="Producto 10">
+            <h3>Set Carboncillo</h3>
+            <span class="descuento">-25%</span>
+            <p class="precio-anterior">$200</p>
+            <p class="precio-oferta">$150</p>
+             <button class="btn-carrito" onclick="agregarAlCarrito(event, 'Pintura Acrílica Set', 350)">Agregar al carrito</button>
+        </div>
+        
+    </div> <!-- cierre del contenedor de productos -->
+
+
+
+</body>
+
+    
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <!-- Columna 1: Sobre Nosotros -->
+            <div class="footer-column">
+                <h3>SOBRE NOSOTROS</h3>
+                <p>Somos una empresa artística dedicada a ofrecer los mejores servicios y productos para nuestros clientes.</p>
+                <p>Innovación, buenos precios, y calidad son nuestros pilares fundamentales del arte que ofrecemos.</p>
+            </div>
+
+            <!-- Columna 2: Enlaces Rápidos -->
+            <div class="footer-column">
+                <h3>ENLACES </h3>
+                <ul>
+                    <li> EXPLORA MÁS DE NOSOTROS</li>
+                    <li><a href="#servicios"> Servicios</a></li>
+                    <li><a href="#productos">Productos que manejamos</a></li>
+                    <li><a href="#blog">Blogs de Creación</a></li>
+                    <li><a href="#contacto">Autores Creadores</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 3: Servicios -->
+            <div class="footer-column">
+                <h3>NUESTROS SERVICIOS</h3>
+                <ul>
+                    <li><a href="#diseno">Diseño Web</a></li>
+                    <li><a href="#desarrollo">Desarrollo</a></li>
+                    <li><a href="#marketing">Marketing Digital</a></li>
+                    <li><a href="#seo">SEO</a></li>
+                    <li><a href="#consultoria">Consultoría</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 4: Contacto -->
+            <div class="footer-column">
+                <h3>CONTACTANOS</h3>
+                <ul>
+                    <li>📍 Guadalupe. 2Da Calle Principal No. 2</li>
+                    <li>📞 762-625-39-12
+                            762-106-80-47
+                            762-128-85-37
+                    </li>
+                    <li>✉ avileskarime55@gmail.com</li>
+                    <li>🕐 Lun - Vie: 9:00am - 6:00pm</li>
+                </ul>
+                
+            </div>
+
+            <!-- Columna 5: Newsletter -->
+            <div class="footer-column">
+                <h3>SUSCRIPCION</h3>
+                <p>Suscríbete para recibir nuestras últimas novedades y ofertas especiales.</p>
+                <div class="newsletter-input">
+                    <input type="email" placeholder="Tu email">
+                    <button>Enviar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <p>&copy; 2025 ENKANT ART Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</html>
